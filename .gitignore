@@ -1,0 +1,22 @@
+# Configuración y sesiones personales
+config_cuenta.json
+rclone_cuentas.conf
+*credentials*.json
+*client_secret*.json
+*token*.json
+
+# Logs y temporales
+drive_app.log*
+*.tmp
+
+# Binarios externos
+rclone.exe
+
+# Python y compilación
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
