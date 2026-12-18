@@ -1808,14 +1808,11 @@ class DriveApp(ctk.CTk):
             ceros_consecutivos = 0
             no_disp_consecutivos = 0
 
-            for _ in range(450):  # Hasta ~15 minutos
-                if stop_ev.is_set():
-                    return
-
+            while not stop_ev.is_set():
                 estado = consultar_estado_sincronizacion_nube(disco)
                 if not estado.disponible:
                     no_disp_consecutivos += 1
-                    if no_disp_consecutivos >= 3:
+                    if no_disp_consecutivos >= 10:
                         try:
                             self.after(0, self._al_finalizar_monitoreo_sin_datos, stop_ev, resumen, duracion_seg)
                         except Exception:
@@ -1838,7 +1835,7 @@ class DriveApp(ctk.CTk):
                                 pass
                             return
 
-                if stop_ev.wait(2.0):
+                if stop_ev.wait(2.5):
                     return
 
         threading.Thread(target=_worker, daemon=True).start()
