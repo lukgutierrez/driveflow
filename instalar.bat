@@ -1,5 +1,5 @@
 @echo off
-title Instalar Mi Google Drive Facil
+title Instalar DriveFlow
 cd /d "%~dp0"
 
 where python >nul 2>nul
@@ -10,7 +10,7 @@ if %ERRORLEVEL% NEQ 0 (
     exit /b 1
 )
 
-echo Instalando librerias necesarias...
+echo Instalando librerias necesarias para DriveFlow...
 python -m pip install -r "%~dp0requirements.txt"
 if %ERRORLEVEL% NEQ 0 (
     echo.
@@ -21,7 +21,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo ====================================================
-echo   Listo! Ya puedes abrir iniciar_app.bat
+echo   DriveFlow listo! Ya puedes abrir iniciar_app.bat
 echo ====================================================
 echo.
 pause

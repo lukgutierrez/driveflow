@@ -83,7 +83,7 @@ class DriveApp(ctk.CTk):
         ctk.set_appearance_mode(self.tema_actual)
         ctk.set_default_color_theme("green")
 
-        self.title("Mi Google Drive Fácil")
+        self.title("DriveFlow — Google Drive")
         self.configure(fg_color=_BG_APP)
         self._centrar_ventana(740, 650)
         self.minsize(640, 620)
@@ -144,7 +144,7 @@ class DriveApp(ctk.CTk):
 
         ctk.CTkLabel(
             titulo_box,
-            text="Mi Google Drive",
+            text="DriveFlow",
             font=ctk.CTkFont(size=20, weight="bold"),
             text_color=_TEXT_MAIN,
             anchor="w",

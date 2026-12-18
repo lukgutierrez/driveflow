@@ -1,1 +1,3 @@
-"""Paquete principal de Mi Google Drive Fácil."""
+"""DriveFlow — Fast, user-friendly Google Drive desktop transfer client."""
+
+__version__ = "2.0.0"

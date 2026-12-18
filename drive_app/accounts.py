@@ -225,7 +225,6 @@ def consultar_estado_sincronizacion_nube(disco: str) -> EstadoNube:
         return EstadoNube(disponible=False)
 
     ops = 0
-    local_ids = 0
     sin_id = 0
     pending = 0
     queued = 0
@@ -235,7 +234,6 @@ def consultar_estado_sincronizacion_nube(disco: str) -> EstadoNube:
     try:
         con = sqlite3.connect(f"file:{enc_meta}?mode=ro", uri=True, timeout=0.4)
         ops = int(con.execute("SELECT COUNT(*) FROM operations").fetchone()[0])
-        local_ids = int(con.execute("SELECT COUNT(*) FROM local_stable_ids").fetchone()[0])
         sin_id = int(
             con.execute(
                 "SELECT COUNT(*) FROM items "
@@ -266,7 +264,7 @@ def consultar_estado_sincronizacion_nube(disco: str) -> EstadoNube:
             if con_m is not None:
                 con_m.close()
 
-    pendientes = max(ops, local_ids, sin_id) + pending + queued
+    pendientes = max(ops, sin_id) + pending + queued
     return EstadoNube(
         disponible=True,
         pendientes=pendientes,
